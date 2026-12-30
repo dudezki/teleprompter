@@ -199,7 +199,8 @@ private struct RecorderView: View {
                 .padding(.horizontal, 20)
                 // Phones without a notch have no free corner for the close button.
                 .padding(.top, topInset < 44 ? 48 : 0)
-                .frame(height: usesEyeContact ? lineHeight * 6 + (topInset < 44 ? 48 : 0) : height * 0.5)
+                // As tall as fits above the largest control panel, with room left for the scroll zones.
+                .frame(height: height * 0.62)
                 .background(Shade(from: .top).padding(.bottom, -64).ignoresSafeArea(edges: .top))
                 .overlay(alignment: .topLeading) {
                     if !model.isBusy {
@@ -216,6 +217,8 @@ private struct RecorderView: View {
                     trailingControl.frame(maxWidth: .infinity, alignment: .trailing)
                 }
             }
+            // The scroll zones give way to the controls, never the other way round.
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
             .background(Shade(from: .bottom).padding(.top, -48).ignoresSafeArea(edges: .bottom))
@@ -276,7 +279,7 @@ private struct RecorderView: View {
                         .init(color: .black, location: max(0, start - lineHeight / height)),
                         .init(color: .black, location: min(0.9, end - fade)),
                         .init(color: .black.opacity(next), location: end),
-                        .init(color: .black.opacity(next), location: max(end, 0.6)),
+                        .init(color: .black.opacity(next), location: max(end, 0.85)),
                         .init(color: .clear, location: 1),
                     ], startPoint: .top, endPoint: .bottom)
                 }
